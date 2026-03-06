@@ -6,5 +6,5 @@
             "options": { "parser": "json" }
         }
     ],
-    "singleQuote": true
+    "singleQuote": false
 }
