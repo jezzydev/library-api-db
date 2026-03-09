@@ -4,8 +4,12 @@ const errorHandler = (err, req, res, next) => {
     //PostgreSQL Error Codes
     if (err.code === "23505") {
         //Unique constraint violation
-        return res.status(400).json({
-            error: "Duplicate entry. Record already exists.",
+        const column = err.detail?.match(/Key \((\w+)\)/)?.[1]; //extracts "email"
+        const message = column
+            ? `${column} already exists.`
+            : "Duplicate entry. Record already exists.";
+        return res.status(409).json({
+            error: message,
         });
     }
 

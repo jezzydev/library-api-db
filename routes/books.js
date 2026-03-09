@@ -19,6 +19,7 @@ router.get("/", async (req, res, next) => {
             );
             query += ` AND available = $${paramsCount}`;
             values.push(available);
+            paramsCount++;
         }
 
         query += " ORDER BY title";

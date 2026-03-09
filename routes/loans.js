@@ -91,7 +91,7 @@ router.put("/:id/return", async (req, res, next) => {
         const loanResult = await returnBook(loanId);
 
         res.json({
-            messeage: "Book returned successfully.",
+            message: "Book returned successfully.",
             loan: loanResult.rows[0],
         });
     } catch (error) {

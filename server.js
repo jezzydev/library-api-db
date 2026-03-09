@@ -4,7 +4,7 @@ import errorHandler from "./middleware/errorHandler.js";
 import bookRoutes from "./routes/books.js";
 import borrowerRoutes from "./routes/borrowers.js";
 import loanRoutes from "./routes/loans.js";
-import { testConnection } from "../task-api-db/config/db.js";
+import { testConnection } from "./db/db.js";
 
 const PORT = process.env.PORT || 8000;
 const app = new express();
